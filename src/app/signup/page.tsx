@@ -5,18 +5,24 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { registerAction } from '@/app/actions/auth';
 import { ArrowRight, Loader2, Lock, Mail, User } from 'lucide-react';
+import { LegalConsentCheckbox } from '@/components/legal/LegalConsentCheckbox';
 
 export default function SignupPage() {
   const router = useRouter();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !fullName || !password) return;
+    if (!acceptedTerms) {
+      setError('Please accept the Terms of Service and Privacy Policy to continue.');
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -136,6 +142,11 @@ export default function SignupPage() {
               <li>A default Sales Pipeline will be created for you.</li>
             </ul>
           </div>
+
+          <LegalConsentCheckbox
+            checked={acceptedTerms}
+            onChange={setAcceptedTerms}
+          />
 
           <button
             type="submit"
